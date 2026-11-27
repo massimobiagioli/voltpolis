@@ -33,4 +33,4 @@ Partner branding (logo, colors, embedding): `docs/WHITE_LABEL.md`.
 5. **Help**: **AIUTO** (a hint from Zio Frankie) and **TUTORIAL** (step-by-step guide) cost 10 VOLT; **CONSIGLI** is free.
 6. **KIT** (top right): the shopping list of real parts needed to build the circuit.
 
-Bonus points: no crossed wires, solved in under a minute, right on the first try... and a secret about the cat.
+Bonus points: no crossed wires, solved in under a minute, right on the first try, and a secret about the cat.
