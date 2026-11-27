@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="description" content="VOLTPOLIS: avventura point & click educational per imparare l'elettronica giocando." />
+    <meta name="theme-color" content="#0b1020" />
+    <title>VOLTPOLIS</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M36 6 18 36h12l-4 22 20-32H34l2-20z' fill='%2339e6a8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <script>
+      window.VOLTPOLIS_THEME = window.VOLTPOLIS_THEME || {};
+      window.VOLTPOLIS_TRACK = window.VOLTPOLIS_TRACK || null;
+      try {
+        const brand = new URLSearchParams(window.location.search).get('brand');
+        if (brand && !window.VOLTPOLIS_THEME.preset) window.VOLTPOLIS_THEME.preset = brand;
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.documentElement.classList.add('embed');
+        }
+      } catch (error) {
+        /* query string non disponibile */
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.86.0/dist/phaser.min.js"></script>
+  </head>
+  <body>
+    <main id="game" aria-label="VOLTPOLIS"></main>
+    <noscript>VOLTPOLIS richiede JavaScript per funzionare.</noscript>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

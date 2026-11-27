@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VOLTPOLIS · Validazione missioni</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0b1020;
+        color: #eaf2ff;
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #16203a;
+        border: 1px solid #1f2c4f;
+        border-radius: 12px;
+        padding: 20px;
+        max-width: 1000px;
+      }
+      .ok {
+        color: #39e6a8;
+      }
+      .fail {
+        color: #ff5f6d;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>VOLTPOLIS · Validazione dati missioni</h1>
+    <p>Questa pagina controlla coerenza di livelli, dialoghi, componenti e collegamenti.</p>
+    <pre id="output">Esecuzione...</pre>
+    <script type="module">
+      import { validateLevels } from '../scripts/validate-core.mjs';
+
+      const output = document.getElementById('output');
+      try {
+        const report = validateLevels();
+        const lines = report.results.map(
+          (result) => `${result.ok ? 'ok  ' : 'FAIL'} ${result.message}`,
+        );
+        lines.push('');
+        lines.push(`Controlli eseguiti: ${report.total}`);
+        lines.push(`Errori: ${report.failures}`);
+        output.textContent = lines.join('\n');
+        output.className = report.ok ? 'ok' : 'fail';
+        document.title = report.ok ? 'VOLTPOLIS · dati validi' : 'VOLTPOLIS · errori nei dati';
+      } catch (error) {
+        output.className = 'fail';
+        output.textContent = `Errore durante la validazione:\n${error?.stack || error}`;
+      }
+    </script>
+  </body>
+</html>

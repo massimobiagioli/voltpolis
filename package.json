@@ -1,0 +1,23 @@
+{
+  "name": "voltpolis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VOLTPOLIS - avventura point & click educational per imparare l'elettronica",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node server.mjs",
+    "serve": "node server.mjs",
+    "check": "bash scripts/check.sh",
+    "validate": "bash scripts/validate.sh",
+    "pretest": "npm run build",
+    "test": "node tests/smoke.mjs",
+    "postinstall": "node scripts/install-playwright.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

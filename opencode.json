@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+  "references": {
+    "docs": {
+      "path": "docs",
+      "description": "Sceneggiatura, documento di progetto e stack: usali per tono, cast, missioni e vincoli tecnici."
+    }
+  },
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "git status": "allow",
+      "git diff": "allow",
+      "git log": "allow",
+      "npm start": "allow",
+      "npm run check": "allow",
+      "npm run validate": "allow",
+      "bash scripts/check.sh": "allow",
+      "bash scripts/validate.sh": "allow",
+      "node server.mjs": "allow"
+    }
+  }
+}
